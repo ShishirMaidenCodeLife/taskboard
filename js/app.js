@@ -18,5 +18,8 @@
   editProjectBtn.addEventListener("click", () => Dialogs.openProject(Store.state.activeProjectId));
   document.getElementById("add-project-btn").addEventListener("click", () => Dialogs.openProject());
 
+  document.getElementById("search-input").addEventListener("input", (e) => Board.setFilter("search", e.target.value.trim()));
+  document.getElementById("priority-filter").addEventListener("change", (e) => Board.setFilter("priority", e.target.value));
+
   renderAll();
 })();
