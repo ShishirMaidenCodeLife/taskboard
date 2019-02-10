@@ -9,6 +9,7 @@ const Board = (() => {
   const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
 
   const boardEl = document.getElementById("board");
+  const statsEl = document.getElementById("stats");
   const filters = { search: "", priority: "all" };
   let onOpenTask = () => {};
 
@@ -107,14 +108,32 @@ const Board = (() => {
     return el;
   }
 
+  function renderStats(all) {
+    const done = all.filter((t) => t.status === "done").length;
+    const overdue = all.filter((t) => t.status !== "done" && t.due && t.due < todayISO()).length;
+    const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+    const items = [
+      ["Total tasks", all.length],
+      ["Open", all.length - done],
+      ["Overdue", overdue],
+    ];
+    statsEl.innerHTML = items
+      .map(([label, value]) => `<div class="stat"><div class="value">${value}</div><div class="label">${label}</div></div>`)
+      .join("")
+      + `<div class="stat"><div class="value">${pct}%</div><div class="label">Complete</div>
+         <div class="progress-bar"><span style="width:${pct}%"></span></div></div>`;
+  }
+
   function render() {
     boardEl.innerHTML = "";
     const project = Store.activeProject();
     if (!project) {
+      statsEl.innerHTML = "";
       boardEl.innerHTML = `<div class="empty-state">No projects yet. Click <b>+</b> in the sidebar to create one.</div>`;
       return;
     }
     const all = Store.tasksFor(project.id);
+    renderStats(all);
     const visible = all.filter(matches);
     COLUMNS.forEach((col) => {
       boardEl.appendChild(createColumn(col, visible.filter((t) => t.status === col.id)));
