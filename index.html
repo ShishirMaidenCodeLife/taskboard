@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskboard: Project Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1 class="brand">Taskboard</h1>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading">
+          <span>Projects</span>
+          <button class="icon-btn" id="add-project-btn" title="New project">+</button>
+        </div>
+        <ul class="project-list" id="project-list"></ul>
+      </div>
+
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="project-title">No project</h2>
+          <p class="muted" id="project-description"></p>
+        </div>
+        <div class="topbar-actions">
+          <input type="search" id="search-input" placeholder="Search tasks…">
+          <select id="priority-filter">
+            <option value="all">All priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <button class="btn secondary" id="edit-project-btn">Edit project</button>
+          <button class="btn primary" id="add-task-btn">+ New task</button>
+        </div>
+      </header>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="board" id="board"></section>
+    </main>
+  </div>
+
+</body>
+</html>
