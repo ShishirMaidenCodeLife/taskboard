@@ -2,7 +2,10 @@
 const Dialogs = (() => {
   const taskDialog = document.getElementById("task-dialog");
   const taskForm = document.getElementById("task-form");
+  const projectDialog = document.getElementById("project-dialog");
+  const projectForm = document.getElementById("project-form");
   let editingTaskId = null;
+  let editingProjectId = null;
 
   document.querySelectorAll("[data-close]").forEach((btn) =>
     btn.addEventListener("click", () => btn.closest("dialog").close())
@@ -39,5 +42,34 @@ const Dialogs = (() => {
     }
   });
 
-  return { openTask };
+  // ---- Projects ----
+  function openProject(id = null) {
+    editingProjectId = id;
+    const project = id ? Store.state.projects.find((p) => p.id === id) : { color: "#4f7cff" };
+    projectForm.reset();
+    projectForm.elements.name.value = project.name || "";
+    projectForm.elements.description.value = project.description || "";
+    projectForm.elements.color.value = project.color;
+    document.getElementById("project-dialog-title").textContent = id ? "Edit project" : "New project";
+    document.getElementById("delete-project-btn").hidden = !id;
+    projectDialog.showModal();
+    projectForm.elements.name.focus();
+  }
+
+  projectForm.addEventListener("submit", () => {
+    const data = formData(projectForm);
+    data.name = data.name.trim();
+    if (!data.name) return;
+    if (editingProjectId) Store.updateProject(editingProjectId, data);
+    else Store.addProject(data);
+  });
+
+  document.getElementById("delete-project-btn").addEventListener("click", () => {
+    if (editingProjectId && confirm("Delete this project and all of its tasks?")) {
+      Store.deleteProject(editingProjectId);
+      projectDialog.close();
+    }
+  });
+
+  return { openTask, openProject };
 })();
