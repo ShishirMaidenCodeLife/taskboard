@@ -110,3 +110,17 @@ button, input, select, textarea { font: inherit; }
 .btn.danger { background: none; color: var(--danger); border-color: var(--danger); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+/* Stats */
+.stats { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  min-width: 120px;
+}
+.stat .value { font-size: 1.4rem; font-weight: 600; }
+.stat .label { font-size: 0.8rem; color: var(--muted); }
+.progress-bar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; background: var(--low); }
+
