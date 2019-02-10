@@ -21,5 +21,14 @@
   document.getElementById("search-input").addEventListener("input", (e) => Board.setFilter("search", e.target.value.trim()));
   document.getElementById("priority-filter").addEventListener("change", (e) => Board.setFilter("priority", e.target.value));
 
+  // Keyboard shortcut: "n" opens a new task.
+  document.addEventListener("keydown", (e) => {
+    const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
+    if (e.key === "n" && !typing && !document.querySelector("dialog[open]") && Store.activeProject()) {
+      e.preventDefault();
+      Dialogs.openTask();
+    }
+  });
+
   renderAll();
 })();
