@@ -97,5 +97,16 @@ const Store = (() => {
       save();
     },
 
+    // Import / export
+    exportJSON() { return JSON.stringify(state, null, 2); },
+    importJSON(text) {
+      const data = JSON.parse(text);
+      if (!isValid(data)) throw new Error("File is not a Taskboard export.");
+      if (!data.projects.some((p) => p.id === data.activeProjectId)) {
+        data.activeProjectId = data.projects[0] ? data.projects[0].id : null;
+      }
+      state = data;
+      save();
+    },
   };
 })();
