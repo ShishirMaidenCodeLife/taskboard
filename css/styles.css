@@ -202,3 +202,8 @@ dialog input[type="color"] { padding: 2px; height: 36px; width: 60px; }
 .dialog-actions { display: flex; gap: 8px; margin-top: 8px; }
 .spacer { flex: 1; }
 
+@media (max-width: 800px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: auto; }
+  .board { grid-template-columns: repeat(4, 240px); }
+}
