@@ -46,5 +46,49 @@
     </main>
   </div>
 
+  <!-- Task dialog -->
+  <dialog id="task-dialog">
+    <form method="dialog" id="task-form">
+      <h3 id="task-dialog-title">New task</h3>
+      <label>Title
+        <input name="title" required maxlength="120">
+      </label>
+      <label>Description
+        <textarea name="description" rows="3"></textarea>
+      </label>
+      <div class="row">
+        <label>Status
+          <select name="status">
+            <option value="todo">To do</option>
+            <option value="progress">In progress</option>
+            <option value="review">Review</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label>Priority
+          <select name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Assignee
+          <input name="assignee" maxlength="40">
+        </label>
+        <label>Due date
+          <input name="due" type="date">
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger" id="delete-task-btn">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn secondary" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
 </body>
 </html>
