@@ -90,5 +90,27 @@
     </form>
   </dialog>
 
+  <!-- Project dialog -->
+  <dialog id="project-dialog">
+    <form method="dialog" id="project-form">
+      <h3 id="project-dialog-title">New project</h3>
+      <label>Name
+        <input name="name" required maxlength="60">
+      </label>
+      <label>Description
+        <textarea name="description" rows="2"></textarea>
+      </label>
+      <label>Color
+        <input name="color" type="color" value="#4f7cff">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger" id="delete-project-btn">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn secondary" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
 </body>
 </html>
