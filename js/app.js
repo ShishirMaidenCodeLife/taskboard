@@ -30,5 +30,26 @@
     }
   });
 
+  // Export / import
+  document.getElementById("export-btn").addEventListener("click", () => {
+    const blob = new Blob([Store.exportJSON()], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `taskboard-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById("import-input").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      Store.importJSON(await file.text());
+    } catch (err) {
+      alert("Import failed: " + err.message);
+    }
+    e.target.value = "";
+  });
+
   renderAll();
 })();
