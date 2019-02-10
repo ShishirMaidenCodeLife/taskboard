@@ -79,3 +79,34 @@ button, input, select, textarea { font: inherit; }
 }
 .link-btn:hover { color: #fff; }
 
+/* Main */
+.main { flex: 1; padding: 24px 28px; min-width: 0; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.topbar h2 { margin: 0; }
+.muted { color: var(--muted); margin: 4px 0 0; }
+.topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.topbar-actions input, .topbar-actions select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.btn {
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.secondary { background: var(--panel); border-color: var(--border); }
+.btn.danger { background: none; color: var(--danger); border-color: var(--danger); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
