@@ -124,3 +124,58 @@ button, input, select, textarea { font: inherit; }
 .progress-bar { height: 6px; background: var(--border); border-radius: 3px; margin-top: 6px; overflow: hidden; }
 .progress-bar span { display: block; height: 100%; background: var(--low); }
 
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 14px;
+  overflow-x: auto;
+}
+.column {
+  background: #eceef4;
+  border-radius: var(--radius);
+  padding: 10px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+.column.drag-over { outline: 2px dashed var(--primary); }
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 4px 4px 10px;
+}
+.column-header .count { color: var(--muted); font-weight: 400; }
+.cards { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--medium);
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: grab;
+}
+.card.priority-high { border-left-color: var(--high); }
+.card.priority-low { border-left-color: var(--low); }
+.card.dragging { opacity: 0.4; }
+.card .title { font-weight: 500; margin-bottom: 4px; word-break: break-word; }
+.card .desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; word-break: break-word; }
+.card .meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); gap: 8px; }
+.card .due.overdue { color: var(--danger); font-weight: 600; }
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.65rem;
+  margin-right: 4px;
+}
+.empty { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 20px 0; }
+.empty-state { text-align: center; color: var(--muted); padding: 80px 20px; grid-column: 1 / -1; }
+
