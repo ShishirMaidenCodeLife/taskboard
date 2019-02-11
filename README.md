@@ -12,6 +12,9 @@ dependencies and no build step, and it stores everything in `localStorage`.
 - **Overdue highlighting** and per-project stats (open, overdue, % complete)
 - **Search and filter** by text or priority
 - **Export / import** all data as JSON
+- **Light and dark themes**, remembered between visits
+- Priority badges, friendly due dates ("Today", "2d overdue") and an
+  "+ Add task" button in every column
 - Keyboard shortcut: press `n` to add a task
 
 ## Usage
