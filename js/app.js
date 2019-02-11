@@ -13,6 +13,7 @@
 
   Store.subscribe(renderAll);
   Board.onOpen((id) => Dialogs.openTask(id));
+  Board.onNew((status) => Dialogs.openTask(null, { status }));
 
   addTaskBtn.addEventListener("click", () => Dialogs.openTask());
   editProjectBtn.addEventListener("click", () => Dialogs.openProject(Store.state.activeProjectId));

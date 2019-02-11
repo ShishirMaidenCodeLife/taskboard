@@ -12,6 +12,7 @@ const Board = (() => {
   const statsEl = document.getElementById("stats");
   const filters = { search: "", priority: "all" };
   let onOpenTask = () => {};
+  let onNewTask = () => {};
 
   const todayISO = () => new Date().toISOString().slice(0, 10);
 
@@ -114,7 +115,9 @@ const Board = (() => {
     const el = document.createElement("div");
     el.className = "column";
     el.dataset.status = col.id;
-    el.innerHTML = `<div class="column-header"><span></span><span class="count"></span></div><div class="cards"></div>`;
+    el.innerHTML = `<div class="column-header"><span></span><span class="count"></span></div><div class="cards"></div>
+      <button class="add-card">+ Add task</button>`;
+    el.querySelector(".add-card").addEventListener("click", () => onNewTask(col.id));
     el.querySelector(".column-header span").textContent = col.label;
     el.querySelector(".count").textContent = tasks.length;
 
@@ -178,5 +181,6 @@ const Board = (() => {
     render,
     setFilter(key, value) { filters[key] = value; render(); },
     onOpen(fn) { onOpenTask = fn; },
+    onNew(fn) { onNewTask = fn; },
   };
 })();
