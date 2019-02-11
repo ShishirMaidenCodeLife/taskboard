@@ -166,7 +166,7 @@ const Board = (() => {
     const project = Store.activeProject();
     if (!project) {
       statsEl.innerHTML = "";
-      boardEl.innerHTML = `<div class="empty-state">No projects yet. Click <b>+</b> in the sidebar to create one.</div>`;
+      boardEl.innerHTML = `<div class="empty-state"><div class="big">🗂️</div>No projects yet. Click <b>+</b> in the sidebar to create one.</div>`;
       return;
     }
     const all = Store.tasksFor(project.id);
