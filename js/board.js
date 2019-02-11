@@ -27,7 +27,17 @@ const Board = (() => {
       || (a.due || "9999").localeCompare(b.due || "9999");
   }
 
+  // Whole days from today to the due date (negative = overdue).
+  function daysUntil(due) {
+    const today = new Date(todayISO() + "T00:00:00");
+    return Math.round((new Date(due + "T00:00:00") - today) / 86400000);
+  }
+
   function formatDue(due) {
+    const n = daysUntil(due);
+    if (n === 0) return "Today";
+    if (n === 1) return "Tomorrow";
+    if (n < 0) return `${-n}d overdue`;
     const d = new Date(due + "T00:00:00");
     return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
   }
@@ -71,7 +81,12 @@ const Board = (() => {
     due.className = "due";
     if (task.due) {
       due.textContent = formatDue(task.due);
-      if (task.status !== "done" && task.due < todayISO()) due.classList.add("overdue");
+      due.title = task.due;
+      if (task.status !== "done") {
+        const n = daysUntil(task.due);
+        if (n < 0) due.classList.add("overdue");
+        else if (n <= 1) due.classList.add("soon");
+      }
     }
     meta.append(who, due);
     card.appendChild(meta);
