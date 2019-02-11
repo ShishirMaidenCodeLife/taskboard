@@ -42,6 +42,14 @@ const Board = (() => {
     return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
   }
 
+  // Stable color per assignee name, from a set of clearly distinct colors.
+  const AVATAR_COLORS = ["#5b6cff", "#e5484d", "#2fa36b", "#f0a020", "#b45cf0", "#0ea5b7", "#e8579c", "#7c8597"];
+  function avatarColor(name) {
+    let hash = 0;
+    for (const ch of name.toLowerCase()) hash = (hash * 31 + ch.charCodeAt(0)) | 0;
+    return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+  }
+
   function createCard(task) {
     const card = document.createElement("div");
     card.className = "card" + (task.status === "done" ? " is-done" : "");
@@ -71,9 +79,11 @@ const Board = (() => {
     const meta = document.createElement("div");
     meta.className = "meta";
     const who = document.createElement("span");
+    who.className = "who";
     if (task.assignee) {
       const avatar = document.createElement("span");
       avatar.className = "avatar";
+      avatar.style.background = avatarColor(task.assignee.trim());
       avatar.textContent = task.assignee.trim().slice(0, 1).toUpperCase();
       who.append(avatar, task.assignee);
     }
