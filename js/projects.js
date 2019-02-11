@@ -23,6 +23,7 @@ const Projects = (() => {
 
     const active = Store.activeProject();
     titleEl.textContent = active ? active.name : "No project";
+    document.getElementById("project-dot").style.background = active ? active.color : "transparent";
     descEl.textContent = active ? active.description || "" : "Create a project to get started.";
   }
 
