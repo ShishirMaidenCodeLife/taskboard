@@ -359,26 +359,42 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Dialogs */
 dialog {
-  border: none;
-  border-radius: 12px;
-  padding: 0;
-  width: min(480px, 92vw);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-}
-dialog::backdrop { background: rgba(20, 22, 30, 0.45); }
-dialog form { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-dialog h3 { margin: 0 0 4px; }
-dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); flex: 1; }
-dialog input, dialog textarea, dialog select {
-  padding: 8px 10px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 14px;
+  padding: 0;
+  width: min(500px, 92vw);
+  background: var(--panel);
   color: var(--text);
+  box-shadow: var(--shadow-lg);
 }
-dialog input[type="color"] { padding: 2px; height: 36px; width: 60px; }
+dialog[open] { animation: dialog-in 0.18s ease; }
+dialog::backdrop { background: rgba(10, 12, 20, 0.5); backdrop-filter: blur(3px); }
+dialog form { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+dialog h3 { margin: 0 0 4px; font-size: 1.15rem; }
+dialog label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; font-weight: 500; color: var(--muted); flex: 1; }
+dialog input, dialog textarea, dialog select {
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+dialog input:focus, dialog textarea:focus, dialog select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+dialog textarea { resize: vertical; }
+dialog input[type="color"] { padding: 3px; height: 38px; width: 64px; cursor: pointer; }
 .row { display: flex; gap: 12px; }
 .dialog-actions { display: flex; gap: 8px; margin-top: 8px; }
 .spacer { flex: 1; }
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
 
 @media (max-width: 800px) {
   .layout { flex-direction: column; }
