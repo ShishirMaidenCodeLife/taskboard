@@ -396,8 +396,12 @@ dialog input[type="color"] { padding: 3px; height: 38px; width: 64px; cursor: po
   to { opacity: 1; transform: none; }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .layout { flex-direction: column; }
   .sidebar { width: auto; }
-  .board { grid-template-columns: repeat(4, 240px); }
+  .sidebar-footer { margin-top: 0; }
+  .main { padding: 20px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .board { grid-template-columns: repeat(4, 260px); }
+  .search input { width: 160px; }
 }
