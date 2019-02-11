@@ -34,9 +34,17 @@ const Board = (() => {
 
   function createCard(task) {
     const card = document.createElement("div");
-    card.className = `card priority-${task.priority}`;
+    card.className = "card" + (task.status === "done" ? " is-done" : "");
     card.draggable = true;
     card.dataset.id = task.id;
+
+    const tags = document.createElement("div");
+    tags.className = "tags";
+    const badge = document.createElement("span");
+    badge.className = `badge ${task.priority}`;
+    badge.textContent = task.priority;
+    tags.appendChild(badge);
+    card.appendChild(tags);
 
     const title = document.createElement("div");
     title.className = "title";
