@@ -113,12 +113,12 @@ const Board = (() => {
     const overdue = all.filter((t) => t.status !== "done" && t.due && t.due < todayISO()).length;
     const pct = all.length ? Math.round((done / all.length) * 100) : 0;
     const items = [
-      ["Total tasks", all.length],
-      ["Open", all.length - done],
-      ["Overdue", overdue],
+      ["Total tasks", all.length, ""],
+      ["Open", all.length - done, ""],
+      ["Overdue", overdue, overdue ? "warn" : ""],
     ];
     statsEl.innerHTML = items
-      .map(([label, value]) => `<div class="stat"><div class="value">${value}</div><div class="label">${label}</div></div>`)
+      .map(([label, value, cls]) => `<div class="stat ${cls}"><div class="value">${value}</div><div class="label">${label}</div></div>`)
       .join("")
       + `<div class="stat"><div class="value">${pct}%</div><div class="label">Complete</div>
          <div class="progress-bar"><span style="width:${pct}%"></span></div></div>`;
