@@ -80,6 +80,7 @@ const Board = (() => {
   function createColumn(col, tasks) {
     const el = document.createElement("div");
     el.className = "column";
+    el.dataset.status = col.id;
     el.innerHTML = `<div class="column-header"><span></span><span class="count"></span></div><div class="cards"></div>`;
     el.querySelector(".column-header span").textContent = col.label;
     el.querySelector(".count").textContent = tasks.length;
