@@ -15,6 +15,21 @@
   Board.onOpen((id) => Dialogs.openTask(id));
   Board.onNew((status) => Dialogs.openTask(null, { status }));
 
+  // Light / dark theme, remembered between visits.
+  const THEME_KEY = "taskboard.theme";
+  const themeBtn = document.getElementById("theme-btn");
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    themeBtn.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
+  }
+  applyTheme(localStorage.getItem(THEME_KEY)
+    || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
+
   addTaskBtn.addEventListener("click", () => Dialogs.openTask());
   editProjectBtn.addEventListener("click", () => Dialogs.openProject(Store.state.activeProjectId));
   document.getElementById("add-project-btn").addEventListener("click", () => Dialogs.openProject());
