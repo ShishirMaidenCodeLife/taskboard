@@ -14,7 +14,11 @@ const Board = (() => {
   let onOpenTask = () => {};
   let onNewTask = () => {};
 
-  const todayISO = () => new Date().toISOString().slice(0, 10);
+  // Local date as YYYY-MM-DD (toISOString alone would use UTC).
+  const todayISO = () => {
+    const d = new Date();
+    return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  };
 
   function matches(task) {
     if (filters.priority !== "all" && task.priority !== filters.priority) return false;
